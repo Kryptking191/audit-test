@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SECURITY AUDIT: Target Quiz</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f4; text-align: center; padding-top: 50px; }
+        .quiz-container { background: white; padding: 30px; border-radius: 10px; display: inline-block; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .warning { color: red; font-weight: bold; margin-top: 20px; display: none; }
+        button { margin: 10px; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body oncontextmenu="return false;"> <!-- Disables Right-Click -->
+
+    <div class="quiz-container">
+        <h1>Official Security Audit Quiz</h1>
+        <p><strong>Question 1:</strong> Is the screen capture protection currently active?</p>
+        
+        <button onclick="answer('Yes')">YES</button>
+        <button onclick="answer('No')">NO</button>
+
+        <div id="warning-msg" class="warning">
+            SECURITY ALERT: Tab switching detected! This event has been logged.
+        </div>
+    </div>
+
+    <script>
+        // 1. Detect if the user switches tabs (The "Visibility API")
+        document.addEventListener("visibilitychange", function() {
+            if (document.hidden) {
+                document.getElementById('warning-msg').style.display = 'block';
+                console.log("User left the page at: " + new Date().toLocaleTimeString());
+            }
+        });
+
+        // 2. Prevent Copy/Paste
+        document.addEventListener('copy', (e) => { e.preventDefault(); });
+        document.addEventListener('paste', (e) => { e.preventDefault(); });
+
+        function answer(val) {
+            alert("You selected: " + val + "\nNow check if your audit script captured this window!");
+        }
+    </script>
+</body>
+</html>
